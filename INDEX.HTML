@@ -1,21 +1,237 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My CA Tool</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adder & Subtractor Circuit Simulator</title>
+    <link rel="stylesheet" href="Style.css">
 </head>
 <body>
+<div class="container">
+    <header>
+        <div class="logo-box">
+   
+</div>
+        <div class="header-title"><h1>Adder & Subtractor Circuit Simulator</h1></div>
+        <div class="header-subtitle">Digital Logic Circuit</div>
+    </header>
 
-    <h1>Number System Converter</h1>
+    <!-- CSS-only tab controls -->
+    <input type="radio" name="circuit" id="half-adder" checked>
+    <input type="radio" name="circuit" id="full-adder">
+    <input type="radio" name="circuit" id="half-subtractor">
+    <input type="radio" name="circuit" id="full-subtractor">
 
-    <input id="num" placeholder="Type a decimal number">
+    <nav class="circuit-tabs">
+        <label for="half-adder">Half Adder</label>
+        <label for="full-adder">Full Adder</label>a
+        <label for="half-subtractor">Half Subtractor</label>
+        <label for="full-subtractor">Full Subtractor</label>
+    </nav>
 
-    <button onclick="convert()">Convert</button>
+    <!-- HALF ADDER -->
+    <section class="screen half-adder-screen">
+        <div class="main-grid">
+            <div class="card">
+                <h2 class="card-title">Input Switches</h2>
+                <div class="input-group"><label for="ha-a">Input A:</label><input id="ha-a" type="checkbox" class="input-switch" checked></div>
+                <div class="input-group"><label for="ha-b">Input B:</label><input id="ha-b" type="checkbox" class="input-switch"></div>
+                <button class="btn-run" type="button">▶ Run</button>
+            </div>
 
-    <p id="result"></p>
+            <div class="circuit-diagram-area">
+                <svg viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Half adder XOR and AND gate diagram">
+                    <g font-size="18" fill="#222">
+                        <text x="15" y="65">A</text><text x="15" y="115">B</text>
+                        <text x="15" y="170">A</text><text x="15" y="220">B</text>
+                    </g>
+                    <g stroke="#333" stroke-width="2">
+                        <path d="M35 60 H180 M35 110 H180 M35 165 H180 M35 215 H180"/>
+                        <path d="M280 85 H420 M280 190 H420"/>
+                    </g>
+                    <rect x="180" y="35" width="100" height="100" rx="15" fill="#e8f0fe" stroke="#1a365d" stroke-width="2"/>
+                    <rect x="180" y="140" width="100" height="100" rx="15" fill="#e6f4ea" stroke="#2b580c" stroke-width="2"/>
+                    <g font-size="20" font-weight="bold" text-anchor="middle">
+                        <text x="230" y="92" fill="#1a365d">XOR</text><text x="230" y="197" fill="#2b580c">AND</text>
+                    </g>
+                    <g fill="#2b580c" font-size="16"><text x="425" y="90">Sum</text><text x="425" y="195">Carry</text></g>
+                </svg>
+            </div>
 
-    <script src="script.js"></script>
+            <div class="card">
+                <h2 class="card-title">Output</h2>
+                <div class="output-group"><span>Sum:</span><div class="result-box">-</div></div>
+                <div class="output-group"><span>Carry:</span><div class="result-box">-</div></div>
+            </div>
+        </div>
+        <div class="bottom-grid">
+            <div class="card">
+                <h2 class="card-title">Truth Table</h2>
+                <table class="truth-table">
+                    <thead><tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card"><h2 class="card-title">About</h2><p class="about-text">A Half Adder adds two binary inputs and produces Sum and Carry outputs.</p></div>
+        </div>
+    </section>
 
+    <!-- FULL ADDER -->
+    <section class="screen full-adder-screen">
+        <div class="main-grid">
+            <div class="card">
+                <h2 class="card-title">Input Switches</h2>
+                <div class="input-group"><label for="fa-a">Input A:</label><input id="fa-a" type="checkbox" class="input-switch"></div>
+                <div class="input-group"><label for="fa-b">Input B:</label><input id="fa-b" type="checkbox" class="input-switch"></div>
+                <div class="input-group"><label for="fa-cin">Carry In (Cin):</label><input id="fa-cin" type="checkbox" class="input-switch"></div>
+                <button class="btn-run" type="button">▶ Run</button>
+            </div>
+            <div class="circuit-diagram-area">
+                <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full adder illustrative gate diagram">
+                    <g stroke="#333" stroke-width="2" fill="none">
+                        <path d="M30 60 H130 M30 100 H130 M30 140 H130 M230 90 H310 M230 180 H310 M390 92 H460 M390 182 H420"/>
+                    </g>
+                    <g font-size="16" fill="#222"><text x="8" y="65">A</text><text x="8" y="105">B</text><text x="8" y="145">Cin</text></g>
+                    <rect x="130" y="40" width="100" height="100" rx="12" fill="#e8f0fe" stroke="#1a365d" stroke-width="2"/>
+                    <text x="180" y="96" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a365d">XOR</text>
+                    <rect x="130" y="155" width="100" height="55" rx="10" fill="#e6f4ea" stroke="#2b580c" stroke-width="2"/>
+                    <text x="180" y="188" text-anchor="middle" font-size="18" font-weight="bold" fill="#2b580c">AND</text>
+                    <rect x="310" y="65" width="80" height="55" rx="10" fill="#e8f0fe" stroke="#1a365d" stroke-width="2"/>
+                    <text x="350" y="99" text-anchor="middle" font-size="17" font-weight="bold">XOR</text>
+                    <rect x="310" y="155" width="80" height="55" rx="10" fill="#e6f4ea" stroke="#2b580c" stroke-width="2"/>
+                    <text x="350" y="189" text-anchor="middle" font-size="17" font-weight="bold">AND</text>
+                    <rect x="310" y="225" width="80" height="50" rx="10" fill="#e6f4ea" stroke="#2b580c" stroke-width="2"/>
+                    <text x="350" y="255" text-anchor="middle" font-size="16">OR</text>
+                    <g fill="#2b580c" font-size="15"><text x="400" y="45">Sum</text><text x="400" y="250">Carry Out</text></g>
+                </svg>
+            </div>
+            <div class="card">
+                <h2 class="card-title">Output</h2>
+                <div class="output-group"><span>Sum:</span><div class="result-box">-</div></div>
+                <div class="output-group"><span>Carry Out:</span><div class="result-box">-</div></div>
+            </div>
+        </div>
+        <div class="bottom-grid">
+            <div class="card">
+                <h2 class="card-title">Truth Table</h2>
+                <table class="truth-table">
+                    <thead><tr><th>A</th><th>B</th><th>Cin</th><th>Sum</th><th>Carry</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card"><h2 class="card-title">About</h2><p class="about-text">A Full Adder adds three binary inputs (A, B and Carry In) and produces Sum and Carry Out.</p></div>
+        </div>
+    </section>
+
+    <!-- HALF SUBTRACTOR -->
+    <section class="screen half-subtractor-screen">
+        <div class="main-grid">
+            <div class="card">
+                <h2 class="card-title">Input Switches</h2>
+                <div class="input-group"><label for="hs-a">Input A:</label><input id="hs-a" type="checkbox" class="input-switch"></div>
+                <div class="input-group"><label for="hs-b">Input B:</label><input id="hs-b" type="checkbox" class="input-switch"></div>
+                <button class="btn-run" type="button">▶ Run</button>
+            </div>
+            <div class="circuit-diagram-area">
+                <svg viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Half subtractor illustrative gate diagram">
+                    <g stroke="#333" stroke-width="2"><path d="M35 60 H180 M35 110 H180 M35 165 H180 M35 215 H180 M280 85 H420 M280 190 H420"/></g>
+                    <g fill="#222" font-size="18"><text x="15" y="65">A</text><text x="15" y="115">B</text><text x="15" y="170">A</text><text x="15" y="220">B</text></g>
+                    <rect x="180" y="35" width="100" height="100" rx="15" fill="#e8f0fe" stroke="#1a365d" stroke-width="2"/>
+                    <rect x="180" y="140" width="100" height="100" rx="15" fill="#e6f4ea" stroke="#2b580c" stroke-width="2"/>
+                    <g font-size="20" font-weight="bold" text-anchor="middle"><text x="230" y="92" fill="#1a365d">XOR</text><text x="230" y="197" fill="#2b580c">AND</text></g>
+                    <g fill="#2b580c" font-size="15"><text x="425" y="90">Difference</text><text x="425" y="195">Borrow</text></g>
+                    <text x="230" y="235" text-anchor="middle" font-size="10" fill="#2b580c">Borrow uses NOT A AND B</text>
+                </svg>
+            </div>
+            <div class="card">
+                <h2 class="card-title">Output</h2>
+                <div class="output-group"><span>Difference:</span><div class="result-box">-</div></div>
+                <div class="output-group"><span>Borrow:</span><div class="result-box">-</div></div>
+            </div>
+        </div>
+        <div class="bottom-grid">
+            <div class="card">
+                <h2 class="card-title">Truth Table</h2>
+                <table class="truth-table">
+                    <thead><tr><th>A</th><th>B</th><th>Difference</th><th>Borrow</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card"><h2 class="card-title">About</h2><p class="about-text">A Half Subtractor subtracts binary input B from A and produces Difference and Borrow outputs.</p></div>
+        </div>
+    </section>
+
+    <!-- FULL SUBTRACTOR -->
+    <section class="screen full-subtractor-screen">
+        <div class="main-grid">
+            <div class="card">
+                <h2 class="card-title">Input Switches</h2>
+                <div class="input-group"><label for="fs-a">Input A:</label><input id="fs-a" type="checkbox" class="input-switch"></div>
+                <div class="input-group"><label for="fs-b">Input B:</label><input id="fs-b" type="checkbox" class="input-switch"></div>
+                <div class="input-group"><label for="fs-bin">Borrow In (Bin):</label><input id="fs-bin" type="checkbox" class="input-switch"></div>
+                <button class="btn-run" type="button">▶ Run</button>
+            </div>
+            <div class="circuit-diagram-area">
+                <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full subtractor illustrative gate diagram">
+                    <g stroke="#333" stroke-width="2" fill="none"><path d="M30 60 H130 M30 100 H130 M30 140 H130 M230 90 H310 M230 180 H310 M390 92 H460 M390 182 H460"/></g>
+                    <g font-size="16" fill="#222"><text x="8" y="65">A</text><text x="8" y="105">B</text><text x="8" y="145">Bin</text></g>
+                    <rect x="130" y="40" width="100" height="100" rx="12" fill="#e8f0fe" stroke="#1a365d" stroke-width="2"/>
+                    <text x="180" y="96" text-anchor="middle" font-size="18" font-weight="bold">XOR</text>
+                    <rect x="130" y="155" width="100" height="55" rx="10" fill="#e6f4ea" stroke="#2b580c" stroke-width="2"/>
+                    <text x="180" y="188" text-anchor="middle" font-size="18" font-weight="bold">AND</text>
+                    <rect x="310" y="65" width="80" height="55" rx="10" fill="#e8f0fe" stroke="#1a365d" stroke-width="2"/>
+                    <text x="350" y="99" text-anchor="middle" font-size="17" font-weight="bold">XOR</text>
+                    <rect x="310" y="155" width="80" height="55" rx="10" fill="#e6f4ea" stroke="#2b580c" stroke-width="2"/>
+                    <text x="350" y="189" text-anchor="middle" font-size="17" font-weight="bold">OR</text>
+                    <g fill="#2b580c" font-size="15"><text x="400" y="45">Difference</text><text x="400" y="230">Borrow Out</text></g>
+                </svg>
+            </div>
+            <div class="card">
+                <h2 class="card-title">Output</h2>
+                <div class="output-group"><span>Difference:</span><div class="result-box">-</div></div>
+                <div class="output-group"><span>Borrow Out:</span><div class="result-box">-</div></div>
+            </div>
+        </div>
+        <div class="bottom-grid">
+            <div class="card">
+                <h2 class="card-title">Truth Table</h2>
+                <table class="truth-table">
+                    <thead><tr><th>A</th><th>B</th><th>Bin</th><th>Difference</th><th>Borrow</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card"><h2 class="card-title">About</h2><p class="about-text">A Full Subtractor subtracts B and Borrow In from A, producing Difference and Borrow Out.</p></div>
+        </div>
+    </section>
+</div>
+<script src="SCRIPT.JS"></script>
 </body>
 </html>
