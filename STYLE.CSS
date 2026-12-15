@@ -309,4 +309,170 @@ input[name="circuit"] { display: none; }
     width: 100%;
     height: 100%;
     object-fit: contain;
+}.validation-message {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #2b580c;
+}
+/* Lab 9 - Subtractor Feature Colours */
+
+.half-subtractor-screen .card,
+.full-subtractor-screen .card {
+    border-color: #d97706;
+}
+
+.half-subtractor-screen .btn-run,
+.full-subtractor-screen .btn-run {
+    background: #fff7ed;
+    border-color: #d97706;
+    color: #9a4d00;
+}
+
+.half-subtractor-screen .btn-run:hover,
+.full-subtractor-screen .btn-run:hover {
+    background: #d97706;
+    color: white;
+}
+
+.half-subtractor-screen .result-box,
+.full-subtractor-screen .result-box {
+    border-color: #d97706;
+}
+
+.half-subtractor-screen .truth-table th,
+.full-subtractor-screen .truth-table th {
+    background: #ffedd5;
+}
+
+.half-subtractor-screen .truth-table tr.active-row,
+.full-subtractor-screen .truth-table tr.active-row {
+    background: #ffedd5;
+    outline: 2px solid #d97706;
+}
+
+.validation-message {
+    margin-top: 10px;
+    color: #2b580c;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* ===== LAB 9: WEBSITE COLOUR ENHANCEMENT ===== */
+
+/* Page background */
+body {
+    background: linear-gradient(135deg, #e8f5e9, #f4f7f6, #e3f2fd);
+}
+
+/* Header */
+header {
+    background: linear-gradient(120deg, #e8f5e9, #ffffff);
+    border-color: #2b580c;
+}
+
+/* Heading */
+.header-title h1 {
+    color: #1b5e20;
+}
+
+/* Navigation tabs */
+.circuit-tabs label {
+    background: linear-gradient(135deg, #ffffff, #e8f5e9);
+    color: #24552b;
+    border-color: #388e3c;
+}
+
+.circuit-tabs label:hover {
+    background: #c8e6c9;
+    transform: translateY(-3px);
+}
+
+/* Selected tab */
+#half-adder:checked ~ .circuit-tabs label[for="half-adder"],
+#full-adder:checked ~ .circuit-tabs label[for="full-adder"],
+#half-subtractor:checked ~ .circuit-tabs label[for="half-subtractor"],
+#full-subtractor:checked ~ .circuit-tabs label[for="full-subtractor"] {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    color: white;
+    border-color: #1b5e20;
+}
+
+/* Cards */
+.card {
+    background: linear-gradient(145deg, #ffffff, #f1f8e9);
+    border-color: #81c784;
+    transition: .3s;
+}
+
+.card:hover {
+    box-shadow: 0 8px 20px rgba(46, 125, 50, .15);
+}
+
+/* Card headings */
+.card-title {
+    color: #1b5e20;
+    border-bottom-color: #a5d6a7;
+}
+
+/* Run buttons */
+.btn-run {
+    background: linear-gradient(135deg, #43a047, #1b5e20);
+    color: white;
+    border-color: #1b5e20;
+}
+
+.btn-run:hover {
+    background: linear-gradient(135deg, #66bb6a, #2e7d32);
+    color: white;
+}
+
+/* Output boxes */
+.result-box {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border-color: #43a047;
+    border-radius: 8px;
+}
+
+/* Circuit diagram area */
+.circuit-diagram-area {
+    background: linear-gradient(135deg, #ffffff, #e3f2fd);
+    border-color: #90caf9;
+}
+
+/* Truth table */
+.truth-table th {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    color: white;
+}
+
+.truth-table td {
+    background: #ffffff;
+}
+
+.truth-table tbody tr:nth-child(even) td {
+    background: #e8f5e9;
+}
+
+.truth-table tbody tr:hover td {
+    background: #fff3cd;
+}
+
+/* About section */
+.about-text {
+    color: #455a64;
+}
+
+/* Switch colour */
+.input-switch:checked {
+    background: #43a047;
+}
+
+/* Validation message */
+.validation-message {
+    color: #2e7d32;
+    background: #e8f5e9;
+    padding: 8px;
+    border-radius: 6px;
 }
