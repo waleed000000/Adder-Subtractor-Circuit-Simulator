@@ -1,146 +1,132 @@
 
-// ======================================
-// ADDER AND SUBTRACTOR CIRCUIT SIMULATOR
-// Backend JavaScript - Muhammad Waleed
-// ======================================
-
-
-// 1. HALF ADDER
 function halfAdder(A, B) {
-    let sum = A ^ B;
-    let carry = A & B;
-
     return {
-        sum: sum,
-        carry: carry
+        sum: A ^ B,
+        carry: A & B
     };
 }
 
-
-// 2. FULL ADDER
 function fullAdder(A, B, Cin) {
-    let sum = A ^ B ^ Cin;
-    let carry = (A & B) | (B & Cin) | (A & Cin);
-
     return {
-        sum: sum,
-        carry: carry
+        sum: A ^ B ^ Cin,
+        carry: (A & B) | (A & Cin) | (B & Cin)
     };
 }
 
-
-// 3. HALF SUBTRACTOR
 function halfSubtractor(A, B) {
-    let difference = A ^ B;
-    let borrow = (1 - A) & B;
-
     return {
-        difference: difference,
-        borrow: borrow
+        difference: A ^ B,
+        borrow: (1 - A) & B
     };
 }
 
-
-// 4. FULL SUBTRACTOR
 function fullSubtractor(A, B, Bin) {
-    let difference = A ^ B ^ Bin;
-    let borrow = ((1 - A) & B) |
-                 ((1 - (A ^ B)) & Bin);
-
     return {
-        difference: difference,
-        borrow: borrow
+        difference: A ^ B ^ Bin,
+        borrow: ((1 - A) & B) |
+                ((1 - (A ^ B)) & Bin)
     };
 }
 
+function highlightRow(screen, values) {
+    const rows = screen.querySelectorAll(".truth-table tbody tr");
 
-// ======================================
-// CONNECT BUTTONS WITH HTML
-// ======================================
+    rows.forEach(row => {
+        row.classList.remove("active-row");
 
-const screens = document.querySelectorAll(".screen");
+        const cells = Array.from(row.querySelectorAll("td"));
 
-screens.forEach(function(screen) {
+        const matches = values.every((value, index) => {
+            return Number(cells[index].textContent.trim()) === value;
+        });
 
-    const inputs = screen.querySelectorAll(
-        ".input-switch"
-    );
-
-    const button = screen.querySelector(".btn-run");
-
-    const outputs = screen.querySelectorAll(
-        ".result-box"
-    );
-
-    button.addEventListener("click", function() {
-
-        let A = Number(inputs[0].checked);
-        let B = Number(inputs[1].checked);
-
-        let result;
-
-        // HALF ADDER
-        if (screen.classList.contains("half-adder-screen")) {
-
-            result = halfAdder(A, B);
-
-            outputs[0].textContent = result.sum;
-            outputs[1].textContent = result.carry;
-
+        if (matches) {
+            row.classList.add("active-row");
         }
+    });
+}
 
-        // FULL ADDER
-        else if (screen.classList.contains("full-adder-screen")) {
+function showMessage(screen, message) {
+    let messageBox = screen.querySelector(".validation-message");
 
-            let Cin = Number(inputs[2].checked);
+    if (!messageBox) {
+        messageBox = document.createElement("p");
+        messageBox.className = "validation-message";
+        screen.querySelector(".btn-run").after(messageBox);
+    }
 
-            result = fullAdder(A, B, Cin);
+    messageBox.textContent = message;
+}
 
-            outputs[0].textContent = result.sum;
-            outputs[1].textContent = result.carry;
+function runCircuit(screen, inputIds, calculate) {
+    const inputs = inputIds.map(id => document.getElementById(id));
+    const outputs = screen.querySelectorAll(".result-box");
 
+    if (inputs.some(input => !input) || outputs.length < 2) {
+        showMessage(screen, "Error: Circuit inputs or outputs are missing.");
+        return;
+    }
+
+    const values = inputs.map(input => Number(input.checked));
+
+    if (!values.every(value => value === 0 || value === 1)) {
+        showMessage(screen, "Invalid input!");
+        return;
+    }
+
+    const result = calculate(...values);
+    const resultValues = Object.values(result);
+
+    outputs[0].textContent = resultValues[0];
+    outputs[1].textContent = resultValues[1];
+
+    highlightRow(screen, values);
+    showMessage(screen, "Calculation completed successfully.");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const circuits = [
+        {
+            screen: ".half-adder-screen",
+            inputs: ["ha-a", "ha-b"],
+            calculate: halfAdder
+        },
+        {
+            screen: ".full-adder-screen",
+            inputs: ["fa-a", "fa-b", "fa-cin"],
+            calculate: fullAdder
+        },
+        {
+            screen: ".half-subtractor-screen",
+            inputs: ["hs-a", "hs-b"],
+            calculate: halfSubtractor
+        },
+        {
+            screen: ".full-subtractor-screen",
+            inputs: ["fs-a", "fs-b", "fs-bin"],
+            calculate: fullSubtractor
         }
+    ];
 
-        // HALF SUBTRACTOR
-        else if (screen.classList.contains("half-subtractor-screen")) {
+    circuits.forEach(circuit => {
+        const screen = document.querySelector(circuit.screen);
 
-            result = halfSubtractor(A, B);
+        if (!screen) return;
 
-            outputs[0].textContent = result.difference;
-            outputs[1].textContent = result.borrow;
+        const button = screen.querySelector(".btn-run");
 
+        if (button) {
+            button.addEventListener("click", function () {
+                runCircuit(screen, circuit.inputs, circuit.calculate);
+            });
         }
-
-        // FULL SUBTRACTOR
-        else if (screen.classList.contains("full-subtractor-screen")) {
-
-            let Bin = Number(inputs[2].checked);
-
-            result = fullSubtractor(A, B, Bin);
-
-            outputs[0].textContent = result.difference;
-            outputs[1].textContent = result.borrow;
-
-        }
-
     });
 
+    console.log("Half Adder:", halfAdder(1, 1));
+    console.log("Full Adder:", fullAdder(1, 1, 1));
+    console.log("Half Subtractor:", halfSubtractor(0, 1));
+    console.log("Full Subtractor:", fullSubtractor(1, 0, 1));
+
+    console.log("All circuit functions loaded.");
 });
-
-
-// ======================================
-// THREE HAND TEST EXAMPLES - LAB 7
-// ======================================
-
-console.log("HALF ADDER TESTING");
-
-console.log("Test 1: A=0, B=0");
-console.log(halfAdder(0, 0));
-
-console.log("Test 2: A=0, B=1");
-console.log(halfAdder(0, 1));
-
-console.log("Test 3: A=1, B=1");
-console.log(halfAdder(1, 1));
-
-console.log("ALL FUNCTIONS LOADED SUCCESSFULLY");
